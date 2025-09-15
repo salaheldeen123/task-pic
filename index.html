@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألبوم المدينة | إدارة مختبرات الجودة</title>
+    <link rel="stylesheet" href="main.css">
+
+
+
+
+<link rel="stylesheet" href="https://unpkg.com/photoswipe@5/dist/photoswipe.css"/>
+
+
+</head>
+
+    
+    
+    <body>
+<!--  <section class="gallery">
+        <h1>ألبوم المدينة</h1>
+        <figure class="pic">
+        <a href="../mypic/1.jpg" data-pswp-width="1200" data-pswp-height="800">
+        <img src="../mypic/1.jpg" alt="المدينة المنورة">
+        </a>
+        </figure>
+
+        <div class="display">
+            <div class="special">
+        <a href="../mypic/1.jpg" data-pswp-width="1764" data-pswp-height="900">
+        <img src="../mypic/1.jpg" alt="المدينة المنورة">
+        </a>
+            </div>
+
+        <a href="../mypic/2.jpg" data-pswp-width="1764" data-pswp-height="900">
+        <img src="../mypic/2.jpg" alt="المدينة المنورة">
+        </a>
+
+        
+        <a href="../mypic/3.jpg" data-pswp-width="1764" data-pswp-height="900">
+        <img src="../mypic/3.jpg" alt="المدينة المنورة">
+        </a>
+        
+        
+        <a href="../mypic/4.jpg" data-pswp-width="1764" data-pswp-height="900">
+        <img src="../mypic/4.jpg" alt="المدينة المنورة">
+        </a>
+    </div>
+    </section>  -->
+
+
+
+    <section class="pswp-gallery pswp-gallery--single-column" id="my-gallery">
+        <figure class="pic">
+            <a href="../mypic/1.jpg" 
+                data-pswp-width="1669" 
+                data-pswp-height="2500" 
+                target="_blank">
+                <img src="../mypic/1.jpg" alt="المدينة المنورة" />
+            </a>
+        </figure>
+
+    <div class="display">
+        <div class="special">
+            <a href="../mypic/1.jpg" 
+                data-pswp-width="1875" 
+                data-pswp-height="2500" 
+                data-cropped="true" 
+                target="_blank">
+                <img src="../mypic/1.jpg" alt="المدينة المنورة" />
+                
+            </a>
+            </div>
+            
+            <a href="https://unsplash.com" 
+                data-pswp-src="../mypic/2.jpg"
+                data-pswp-width="2500" 
+                data-pswp-height="1666" 
+                target="_blank">
+                <img src="../mypic/2.jpg" alt="المدينة المنورة" />
+            </a>
+
+                <a href="../mypic/3.jpg"
+                data-pswp-width="2500" 
+                data-pswp-height="1667" 
+                target="_blank">
+                <img src="../mypic/3.jpg" alt="المدينة المنورة" />
+
+
+                <a href="../mypic/4.jpg"
+                data-pswp-width="2500" 
+                data-pswp-height="1667" 
+                target="_blank">
+                <img src="../mypic/4.jpg" alt="المدينة المنورة" />
+                </a>
+        
+    </div>
+    </section>
+
+
+
+
+<script src="https://unpkg.com/photoswipe@5/dist/photoswipe-lightbox.esm.min.js" type="module"></script>
+
+    <script type="module">
+        import PhotoSwipeLightbox from "https://unpkg.com/photoswipe@5/dist/photoswipe-lightbox.esm.min.js";
+        
+    const options = {
+    gallery:'#my-gallery',
+    children:'a',
+    pswpModule: () =>  import("https://unpkg.com/photoswipe@5/dist/photoswipe.esm.min.js"),
+    };
+
+    const lightbox = new PhotoSwipeLightbox(options);
+    lightbox.on('uiRegister', function() {
+    lightbox.pswp.ui.registerElement({
+        name: 'custom-caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        html: 'Caption text',
+        onInit: (el, pswp) => {
+        lightbox.pswp.on('change', () => {
+            const currSlideElement = lightbox.pswp.currSlide.data.element;
+            let captionHTML = '';
+            if (currSlideElement) {
+            const hiddenCaption = currSlideElement.querySelector('.hidden-caption-content');
+            if (hiddenCaption) {
+                // get caption from element with class hidden-caption-content
+                captionHTML = hiddenCaption.innerHTML;
+            } else {
+                // get caption from alt attribute
+                captionHTML = currSlideElement.querySelector('img').getAttribute('alt');
+            }
+            }
+            el.innerHTML = captionHTML || '';
+        });
+        }
+    });
+    });
+lightbox.init();
+    </script>
+</body>
+</html>

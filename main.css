@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;  
+}
+#my-gallery{
+    width: 100%;
+    height: 100vh;
+    flex-wrap: wrap; 
+    position: relative;
+}
+#my-gallery .display img{
+    width: 400px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+#my-gallery img:hover {
+    transform: scale(1.05);
+}
+#my-gallery .pic{
+    margin-bottom: 300;
+}
+#my-gallery .pic img{
+    border-radius: 10px;
+    transition: 0.3s;
+    width: 1700px;
+    height: 700px;
+}
+#my-gallery .display{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.display .special{
+    border: 4px solid orange;
+    border-radius: 25px;
+}
+.pswp__custom-caption {
+    background: rgba(75, 150, 75, 0.75);
+    font-size: 16px;
+    color: #fff;
+    width: calc(100% - 32px);
+    max-width: 400px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    }
+.pswp__custom-caption a {
+    color: #fff;
+    text-decoration: underline;
+    }
+.hidden-caption-content {
+    display: none;
+    }
